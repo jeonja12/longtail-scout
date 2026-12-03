@@ -14,7 +14,7 @@ python3 src/scout.py memo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v   # USDC 
 python3 src/scout.py scout                                                # today's new-pool brief
 ```
 No API key needed on the free tier. Optional: set `COINGECKO_API_KEY`
-(demo) or `COINGECKO_PRO_API_KEY` (Analyst) in `.env` — see `.env.example`.
+(demo) or `COINGECKO_PRO_API_KEY` (Analyst) in `.env`, see `.env.example`.
 
 ## How CoinGecko API is used
 - CoinGecko Onchain API (GeckoTerminal): token info, token pools, new pools on Solana.
@@ -30,17 +30,17 @@ trades. Verdicts are computed over Solana pool liquidity, age and volume.
 Data: CoinGecko / GeckoTerminal Onchain API.
 
 ## Screenshots
-![Due-diligence memo for USDC — verdict PASS](docs/memo-usdc.png)
-![New-pool scout brief — Solana](docs/scout-brief.png)
+![Due-diligence memo for USDC, verdict PASS](docs/memo-usdc.png)
+![New-pool scout brief, Solana](docs/scout-brief.png)
 
 ## Status
 v0.2 (3 Dec 2026): memo + scout modes live with deterministic verdicts.
 Built entirely from 1 Dec 2026 onwards for this hackathon.
 
 ## Verdict rules (deterministic)
-- **DROP** — no Solana pools, deepest pool < $10k liquidity, or $0 24h volume on the deepest pool
-- **WATCH** — liquidity in the $10k–$100k band, token's oldest live pool < 7 days, or |24h price change| > 50%
-- **PASS** — none of the above
+- **DROP**, no Solana pools, deepest pool < $10k liquidity, or $0 24h volume on the deepest pool
+- **WATCH**, liquidity in the $10k–$100k band, token's oldest live pool < 7 days, or |24h price change| > 50%
+- **PASS**, none of the above
 - Holder concentration & mint/security flags join once the Analyst-plan Token Info endpoints are wired.
 
 ## Risk disclaimer
